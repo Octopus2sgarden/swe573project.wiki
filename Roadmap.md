@@ -1,51 +1,59 @@
 # Project Roadmap
 
-The project will be developed through the following stages.
+The project is developed in the following phases. Each phase corresponds to one or more GitHub milestones; see [[Project Management]] for the full milestone list.
 
-## Phase 1 — Requirements Elicitation
+| Phase | Milestones | Due |
+|---|---|---|
+| 1. Requirements Elicitation and Analysis | M1 | 2026-10-09 |
+| 2. System Design | M1 | 2026-10-09 |
+| 3. Implementation | M2, M3, M4, M5 | 2026-10-16 – 2026-11-27 |
+| 4. Testing | M5 | 2026-11-27 |
+| 5. Deployment | M6 | 2026-12-07 |
+| 6. Finalization | M7 | 2026-12-11 |
 
-- Identify the customer
-- Prepare elicitation questions
-- Conduct discussions with the customer
-- Collect customer needs
-- Identify functional requirements
-- Identify non-functional requirements
-- Validate requirements with the customer
+## Phase 1 — Requirements Elicitation and Analysis (M1)
 
-## Phase 2 — Requirements Analysis
+- [x] Identify the customer
+- [x] Prepare elicitation questions and conduct the session ([[Requirements Elicitation]])
+- [x] Identify functional and non-functional requirements ([[Requirements]])
+- [x] Write user stories with acceptance criteria ([[User Stories]])
+- [x] Write use cases and the use case diagram ([[Use Cases]])
+- [ ] Validate the requirements with the customer
+- [ ] Resolve open questions
 
-- Analyze the collected requirements
-- Resolve ambiguities
-- Prioritize requirements
-- Define acceptance criteria
-- Establish requirements traceability
+## Phase 2 — System Design (M1)
 
-## Phase 3 — System Design
+- [ ] Select the technology stack (#19)
+- [ ] Design the system architecture (#20)
+- [ ] Design the database schema and ER diagram (#21)
+- [ ] Design the craft ontology (#52)
+- [ ] Set up the backend, frontend and database projects (#22, #23, #24)
 
-- Define the system architecture
-- Design the main system components
-- Prepare relevant UML diagrams
-- Design the data model
-- Define system interfaces
+## Phase 3 — Implementation (M2 – M5)
 
-## Phase 4 — Implementation
+| Milestone | Focus |
+|---|---|
+| M2 – Authentication | Registration, email verification, login, Google login, roles |
+| M3 – Craft Management | Craft model and ontology, craft form, detail and list pages, pictures, videos, change history |
+| M4 – Community & Interaction | Locations and map, search and filters, comparison, comments, likes, bookmarks, following, notifications, reporting |
+| M5 – Administration | Activity and search logging, admin dashboard, report handling |
 
-- Create development tasks
-- Implement the required functionality
-- Integrate system components
-- Review and update the implementation
+## Phase 4 — Testing (M5)
 
-## Phase 5 — Testing
-
-- Define test cases
-- Perform functional testing
-- Perform integration testing
+- Unit and API tests for the main flows
+- Authentication and authorization tests
 - Fix identified defects
-- Validate the system against the requirements
+- Validate the system against the acceptance criteria in [[User Stories]]
 
-## Phase 6 — Finalization
+## Phase 5 — Deployment (M6)
 
-- Final documentation
-- Final system review
-- Customer validation
-- Project presentation
+- Deploy backend, frontend and database to the cloud (e.g. Azure)
+- Publish the API documentation (Swagger)
+- Test the production environment
+
+## Phase 6 — Finalization (M7)
+
+- Final bug fixing and code freeze
+- Final report and documentation
+- Presentation and demo
+- Shut down the cloud deployment after the demo

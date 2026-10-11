@@ -1,0 +1,84 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+skinparam usecase {
+  BackgroundColor #FFFDF5
+  BorderColor #8B5A2B
+}
+skinparam shadowing false
+
+actor "Guest" as Guest
+actor "Registered User" as User
+actor "Administrator" as Admin
+actor "Google OAuth" as Google <<system>>
+actor "Email Service" as Email <<system>>
+actor "Map Service" as Map <<system>>
+
+User <|-- Admin
+
+rectangle "Indigenous Crafts Platform" {
+  usecase "Register" as UC01
+  usecase "Log In" as UC02
+  usecase "Log In with Google" as UC02b
+  usecase "Log Out" as UC03
+  usecase "Manage Profile" as UC04
+  usecase "View User Profile" as UC05
+
+  usecase "Add Craft" as UC06
+  usecase "Add Locations" as UC06b
+  usecase "Upload Pictures / Videos" as UC06c
+  usecase "Edit Craft" as UC07
+  usecase "Delete Craft" as UC08
+  usecase "View Craft" as UC09
+
+  usecase "Search and Filter Crafts" as UC10
+  usecase "Explore Crafts on Map" as UC11
+  usecase "Compare Crafts" as UC12
+
+  usecase "Like / Save Craft" as UC13
+  usecase "Comment on Craft" as UC14
+  usecase "Follow User / Craft" as UC15
+  usecase "Receive Notifications" as UC16
+  usecase "Report Content" as UC17
+
+  usecase "Handle Reports" as UC18
+  usecase "Suspend User" as UC19
+  usecase "View Statistics Dashboard" as UC20
+}
+
+Guest --> UC01
+Guest --> UC02
+
+User --> UC03
+User --> UC04
+User --> UC05
+User --> UC06
+User --> UC07
+User --> UC08
+User --> UC09
+User --> UC10
+User --> UC11
+User --> UC12
+User --> UC13
+User --> UC14
+User --> UC15
+User --> UC17
+UC16 <-- User
+
+Admin --> UC18
+Admin --> UC19
+Admin --> UC20
+
+UC02b .> UC02 : <<extend>>
+UC06 .> UC06b : <<include>>
+UC06c .> UC06 : <<extend>>
+UC19 .> UC18 : <<extend>>
+UC12 .> UC10 : <<extend>>
+
+UC02b --> Google
+UC01 --> Email
+UC16 --> Email
+UC06b --> Map
+UC11 --> Map
+@enduml
