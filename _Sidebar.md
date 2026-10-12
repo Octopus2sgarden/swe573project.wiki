@@ -7,6 +7,8 @@
 - [[User Stories]]
 - [[Use Cases]]
 - [[Technology Stack]]
+- [[Craft Ontology]]
+- [[Craft Research Ebru]]
 - [[Project Management]]
 - [[Roadmap]]
 
