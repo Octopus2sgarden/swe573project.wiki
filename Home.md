@@ -23,6 +23,7 @@ My name is Seda Güneş. I have a BSc degree in Mathematics from Boğaziçi Univ
 | [[Requirements]] | Functional and non-functional requirements, traceability |
 | [[User Stories]] | User stories with acceptance criteria |
 | [[Use Cases]] | Use case diagram and use case descriptions |
+| [[Technology Stack]] | Chosen technologies, reasons, alternatives and risks |
 | [[Project Management]] | Issues, milestones, labels and workflow |
 | [[Roadmap]] | Project phases and milestone dates |
 
