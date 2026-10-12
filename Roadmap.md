@@ -30,7 +30,7 @@ If time runs short, `priority: low` issues (videos, email notifications, followi
 
 ## Phase 2 — System Design (M1)
 
-- [ ] Select the technology stack (#19)
+- [X] Select the technology stack (#19)
 - [ ] Design the system architecture (#20)
 - [ ] Design the database schema and ER diagram (#21)
 - [ ] Design the craft ontology (#52)
