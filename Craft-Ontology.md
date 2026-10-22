@@ -1,10 +1,10 @@
 # Craft Ontology
 
-This page defines the controlled vocabularies used to describe crafts on the platform: **categories**, **materials**, **techniques**, **colors**, **regions** and **periods** ([#52](https://github.com/Octopus2sgarden/swe573project/issues/52)). It covers FR-4.1 – FR-4.4 and supports search and filtering (FR-6.2, FR-6.4).
+This page defines the controlled vocabularies used to describe crafts on the platform: **categories**, **materials**, **techniques**, **tools**, **colors**, **regions** and **periods** ([#52](https://github.com/Octopus2sgarden/swe573project/issues/52)). It covers FR-4.1 – FR-4.4 and supports search and filtering (FR-6.2, FR-6.4).
 
 > Updated after the [[Craft Research Ebru]], which showed that history and region were missing.
 
-**Status:** Draft — 12 October 2026
+**Status:** Draft — 12 October 2026, tools added 22 October 2026 (see [[Database Schema]])
 
 ## Why an Ontology?
 
@@ -18,8 +18,8 @@ The customer asked for an informative platform that explains *what makes a craft
 
 | Decision | Choice | Reason |
 |---|---|---|
-| Model | Six vocabularies (category, material, technique, color, region, period), each a list of **terms** | Each answers a different question: *what is it*, *what is it made of*, *how is it made*, *what does it look like*, *where does it come from*, *when did it emerge* |
-| Structure | **Tree** (each term has at most one parent) for category, material, technique, region and period; **flat list** for color | Trees are easy to show in a picker and to query; multiple parents add complexity without clear benefit for this project |
+| Model | Seven vocabularies (category, material, technique, tool, color, region, period), each a list of **terms** | Each answers a different question: *what is it*, *what is it made of*, *how is it made*, *with what is it made*, *what does it look like*, *where does it come from*, *when did it emerge* |
+| Structure | **Tree** (each term has at most one parent) for category, material, technique, tool, region and period; **flat list** for color | Trees are easy to show in a picker and to query; multiple parents add complexity without clear benefit for this project |
 | Standard | Follows the idea of **SKOS** (Simple Knowledge Organization System): preferred label, alternative labels, broader/narrower terms, definition | A recognized W3C standard for vocabularies; keeps the design explainable and exportable later |
 | Labels | English preferred label plus optional **local name** (e.g. *çini*, *oya*, *telkari*) and alternative labels | The platform is in English, but local names are part of a craft's identity and users search for them |
 | Specific crafts | Regional craft types (e.g. *Kütahya çinisi*, *Uşak halısı*) are the **deepest level** of the category tree; an individual craft entry (a specific plate, a specific rug) belongs to them | Matches the customer's example "Ceramics → Çini → Kütahya çinisi" |
@@ -32,7 +32,7 @@ The customer asked for an informative platform that explains *what makes a craft
 
 ## Data Model
 
-All four vocabularies share one structure, so they are stored in **one table** with a `vocabulary` column. Crafts link to terms through one join table.
+All seven vocabularies share one structure, so they are stored in **one table** with a `vocabulary` column. Crafts link to terms through one join table.
 
 ```mermaid
 erDiagram
@@ -42,7 +42,7 @@ erDiagram
 
     ONTOLOGY_TERM {
         bigint id PK
-        varchar vocabulary "CATEGORY, MATERIAL, TECHNIQUE, COLOR, REGION, PERIOD"
+        varchar vocabulary "CATEGORY, MATERIAL, TECHNIQUE, TOOL, COLOR, REGION, PERIOD"
         varchar slug UK "e.g. kutahya-cinisi"
         varchar label "preferred label (English)"
         varchar local_name "e.g. Kütahya çinisi"
@@ -64,7 +64,7 @@ erDiagram
 
 - **Broader-term search (FR-6.4):** a recursive SQL query (`WITH RECURSIVE`) collects a term and all its descendants, then finds crafts linked to any of them.
 - **Validation:** the backend checks that a term linked as a category really belongs to the `CATEGORY` vocabulary, and that a term's parent belongs to the same vocabulary.
-- **API (#55):** `GET /api/categories` (tree), `GET /api/materials`, `GET /api/techniques`, `GET /api/colors`, `GET /api/regions` (tree), `GET /api/periods` (tree).
+- **API (#55):** `GET /api/categories` (tree), `GET /api/materials`, `GET /api/techniques`, `GET /api/tools`, `GET /api/colors`, `GET /api/regions` (tree), `GET /api/periods` (tree).
 
 > This replaces the separate *CraftType* entity listed in #21: a craft type is simply a category term.
 
@@ -117,6 +117,17 @@ Dyes are materials (they answer *what was used*); **how** a dye is prepared and 
 | **Metalworking** | Forging · Casting · Hammering and raising · Filigree · Engraving · Repoussé · Tinning |
 | **Basketry** | Coiling · Plaiting · Twining |
 | **Paper and book arts** | Marbling · Gilding · Calligraphy |
+
+## 3b. Tools — *With what is it made?*
+
+Tools are added because the *Add a craft* mockup asks for them: they are often what makes a technique recognizable (a horsehair brush for ebru, a spindle for hand spinning).
+
+| Group | Tools |
+|---|---|
+| **Ceramics** | Potter's wheel · Kiln · Brush |
+| **Textiles** | Loom (horizontal, vertical) · Spindle · Carding comb · Embroidery needle · Crochet hook |
+| **Woodwork and metalwork** | Chisel · Lathe · Hammer · Anvil · Burin (engraving tool) |
+| **Paper and book arts** | Marbling trough · Horsehair brush · Awl · Reed pen (*kalem*) |
 
 ## 4. Colors — *What does it look like?*
 
@@ -181,7 +192,7 @@ A search for **Ceramics** or **Çini** finds this plate, and so does filtering b
 
 | Step | Issue |
 |---|---|
-| Add `ontology_term` and `craft_term` (with the region role) to the ER diagram | [#21](https://github.com/Octopus2sgarden/swe573project/issues/21) |
+| Add `ontology_term` and `craft_term` (with the region role) to the ER diagram ([[Database Schema]]) | [#21](https://github.com/Octopus2sgarden/swe573project/issues/21) |
 | Create the entities and the Flyway migration | [#31](https://github.com/Octopus2sgarden/swe573project/issues/31) |
 | Seed the terms on this page (with verified Wikidata IDs), add the API endpoints and the pickers on the craft form | [#55](https://github.com/Octopus2sgarden/swe573project/issues/55) |
 | Use the hierarchy in search and filters | [#43](https://github.com/Octopus2sgarden/swe573project/issues/43) |
