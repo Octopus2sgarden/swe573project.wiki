@@ -8,6 +8,7 @@
 - [[Use Cases]]
 - [[Technology Stack]]
 - [[Craft Ontology]]
+- [[Database Schema]]
 - [[Craft Research Ebru]]
 - [[Project Management]]
 - [[Roadmap]]

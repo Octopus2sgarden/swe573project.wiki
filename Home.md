@@ -24,7 +24,8 @@ My name is Seda Güneş. I have a BSc degree in Mathematics from Boğaziçi Univ
 | [[User Stories]] | User stories with acceptance criteria |
 | [[Use Cases]] | Use case diagram and use case descriptions |
 | [[Technology Stack]] | Chosen technologies, reasons, alternatives and risks |
-| [[Craft Ontology]] | Categories, materials, techniques, colors, regions and periods used to describe crafts |
+| [[Craft Ontology]] | Categories, materials, techniques, tools, colors, regions and periods used to describe crafts |
+| [[Database Schema]] | Tables, relationships and ER diagram of the platform |
 | [[Craft Research Ebru]] | Ebru researched and described with our model; attributes to add |
 | [[Project Management]] | Issues, milestones, labels and workflow |
 | [[Roadmap]] | Project phases and milestone dates |
