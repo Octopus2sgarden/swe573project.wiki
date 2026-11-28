@@ -267,7 +267,7 @@ erDiagram
 | Craft type | No separate *CraftType* table; a type is a **category term** | Decided in [[Craft Ontology]] |
 | Kind of | `craft.parent_craft_id` points to another craft (e.g. Hatip ebrusu → Ebru) | Mockup field *Kind of*; a variant is a craft of its own with its own photos and story |
 | Tools | New `TOOL` vocabulary in `ontology_term` | Mockup field *Tools*; tools can be searched and compared like materials |
-| Tags | Free keywords in `tag` / `craft_tag`, created by users | Mockup field *Tags*; unlike ontology terms, tags are informal and anyone can add them |
+| Tags | Free keywords in `tag` / `craft_tag`, created by users | Mockup field *Tags*; unlike ontology terms, tags belong to no vocabulary and have no hierarchy, so they are quick informal keywords |
 | Dimensions | One row per dimension with `value_from` / `value_to`; shape and units on the craft | Mockup shows ranges, a 2D/3D shape and units; rows avoid ten mostly empty columns |
 | Production steps | Ordered rows, each optionally with a photo | Mockup *Production* section; FR-3.7 |
 | Images | Only the **file key** is stored; the file itself lives in file storage (a Docker volume locally, cloud storage in M6) | Keeps the database small and backups fast |
@@ -295,17 +295,19 @@ erDiagram
 
 ## Implementation
 
-Each part is created by its own Flyway migration in the issue that first needs it, so the database grows together with the code:
+Each part is created by its own Flyway migration in the issue that first needs it, so the database grows together with the code (V2–V5 exist; the numbers from V6 on are planned, each migration takes the next free number when it is written):
 
 | Migration | Tables | Issue |
 |---|---|---|
 | `V2__users` | `app_user`, `email_verification_token` | [#26](https://github.com/Octopus2sgarden/swe573project/issues/26), [#54](https://github.com/Octopus2sgarden/swe573project/issues/54) |
 | `V3__crafts_and_ontology` | `craft`, `craft_dimension`, `production_step`, `ontology_term`, `craft_term`, `tag`, `craft_tag` | [#31](https://github.com/Octopus2sgarden/swe573project/issues/31) |
-| `V4__media` | `craft_image`, `craft_video`, `craft_source` | [#35](https://github.com/Octopus2sgarden/swe573project/issues/35), [#56](https://github.com/Octopus2sgarden/swe573project/issues/56) |
-| `V5__audit` | Envers tables | [#57](https://github.com/Octopus2sgarden/swe573project/issues/57) |
-| `V6__locations` | `location`, `craft_location` | [#39](https://github.com/Octopus2sgarden/swe573project/issues/39) |
-| `V7__community` | `comment`, `craft_like`, `bookmark`, `craft_follow`, `user_follow`, `notification`, `report` | [#45](https://github.com/Octopus2sgarden/swe573project/issues/45) – [#48](https://github.com/Octopus2sgarden/swe573project/issues/48), [#59](https://github.com/Octopus2sgarden/swe573project/issues/59) – [#61](https://github.com/Octopus2sgarden/swe573project/issues/61) |
-| `V8__logging` | `activity_log`, `search_log` | [#64](https://github.com/Octopus2sgarden/swe573project/issues/64) |
+| `V4__seed_ontology_terms` | data: 268 terms in `ontology_term` | [#55](https://github.com/Octopus2sgarden/swe573project/issues/55) |
+| `V5__ontology_term_created_by` | `ontology_term.created_by` (who added a term) | [#55](https://github.com/Octopus2sgarden/swe573project/issues/55) |
+| `V6__media` | `craft_image`, `craft_video`, `craft_source` | [#35](https://github.com/Octopus2sgarden/swe573project/issues/35), [#56](https://github.com/Octopus2sgarden/swe573project/issues/56) |
+| `V7__audit` | Envers tables | [#57](https://github.com/Octopus2sgarden/swe573project/issues/57) |
+| `V8__locations` | `location`, `craft_location` | [#39](https://github.com/Octopus2sgarden/swe573project/issues/39) |
+| `V9__community` | `comment`, `craft_like`, `bookmark`, `craft_follow`, `user_follow`, `notification`, `report` | [#45](https://github.com/Octopus2sgarden/swe573project/issues/45) – [#48](https://github.com/Octopus2sgarden/swe573project/issues/48), [#59](https://github.com/Octopus2sgarden/swe573project/issues/59) – [#61](https://github.com/Octopus2sgarden/swe573project/issues/61) |
+| `V10__logging` | `activity_log`, `search_log` | [#64](https://github.com/Octopus2sgarden/swe573project/issues/64) |
 
 ## Open Points
 

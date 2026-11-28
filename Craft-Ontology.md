@@ -23,8 +23,8 @@ The customer asked for an informative platform that explains *what makes a craft
 | Standard | Follows the idea of **SKOS** (Simple Knowledge Organization System): preferred label, alternative labels, broader/narrower terms, definition | A recognized W3C standard for vocabularies; keeps the design explainable and exportable later |
 | Labels | English preferred label plus optional **local name** (e.g. *çini*, *oya*, *telkari*) and alternative labels | The platform is in English, but local names are part of a craft's identity and users search for them |
 | Specific crafts | Regional craft types (e.g. *Kütahya çinisi*, *Uşak halısı*) are the **deepest level** of the category tree; an individual craft entry (a specific plate, a specific rug) belongs to them | Matches the customer's example "Ceramics → Çini → Kütahya çinisi" |
-| Wikidata | Optional `wikidata_id` on each term (e.g. `Q…`); filled in when the term is seeded (#55) and checked against Wikidata, never guessed | Answers FR-4.4 and open question 4 in [[Requirements]]; the platform does not depend on Wikidata being online |
-| Who adds terms | Terms are seeded from this page and added later by **administrators**; users choose from existing terms. A missing term can be requested in a comment or report. | Keeps the vocabulary clean; free user-created terms would recreate the inconsistency problem |
+| Wikidata | Optional `wikidata_id` on each term (e.g. `Q…`); left empty in the seed (V4) and filled in later only after checking against Wikidata, never guessed | Answers FR-4.4 and open question 4 in [[Requirements]]; the platform does not depend on Wikidata being online |
+| Who adds terms | Terms are seeded from this page (V4). **Logged-in users can also add a term directly**, without approval, when the one they need is missing (decision 28 Nov 2026, #55). Safeguards: no duplicates (the slug is made from the label, so *Ebru* and *EBRU* are the same term), the parent must be in the same vocabulary, color codes only on colors and years only on periods, and the user who added a term is stored (`created_by`) so an administrator can remove wrong terms | Seed lists can never cover every craft (e.g. *ox gall* for Ebru was missing); a term added once can then be picked, filtered and compared by everyone. The safeguards keep the inconsistency risk of free user-created terms small |
 | Rules | A craft has **at least one category** (FR-3.3); materials, techniques and colors are optional (FR-3.6 – FR-3.9) | Follows the requirements |
 | History and region | A craft's **history** is a free-text field of its own (separate from *cultural relevance*); its **period** and **regions** are selected from the vocabularies below so they can be searched and compared. A region is linked with a **role**: *origin*, *practiced* or *spread* | The Ebru research showed that "where it comes from" and "when" were hidden inside the story text |
 | Region vs. location | A **region** (Anatolia, Central Asia) is where a craft is a tradition and is chosen from a list. A **location** (#39) is a point on the map where a user saw, bought or learned the craft | A tradition rarely has a single point of origin; the map still needs exact places |
@@ -54,6 +54,7 @@ erDiagram
         int year_from "only for PERIOD terms"
         int year_to "only for PERIOD terms"
         int sort_order
+        bigint created_by FK "user who added the term; null for seeded terms"
     }
     CRAFT_TERM {
         bigint craft_id FK
@@ -64,7 +65,7 @@ erDiagram
 
 - **Broader-term search (FR-6.4):** a recursive SQL query (`WITH RECURSIVE`) collects a term and all its descendants, then finds crafts linked to any of them.
 - **Validation:** the backend checks that a term linked as a category really belongs to the `CATEGORY` vocabulary, and that a term's parent belongs to the same vocabulary.
-- **API (#55):** `GET /api/categories` (tree), `GET /api/materials`, `GET /api/techniques`, `GET /api/tools`, `GET /api/colors`, `GET /api/regions` (tree), `GET /api/periods` (tree).
+- **API (#55):** `GET /api/categories`, `/api/materials`, `/api/techniques`, `/api/tools`, `/api/colors`, `/api/regions`, `/api/periods` — each returns its vocabulary as a tree (narrower terms in `children`; colors have no parents, so they come back as a flat list). `POST /api/terms` adds a term for the logged-in user: **201** with the new term, **409** with `existingId` if it already exists, **400** if a rule is broken.
 
 > This replaces the separate *CraftType* entity listed in #21: a craft type is simply a category term.
 
@@ -194,11 +195,13 @@ A search for **Ceramics** or **Çini** finds this plate, and so does filtering b
 |---|---|
 | Add `ontology_term` and `craft_term` (with the region role) to the ER diagram ([[Database Schema]]) | [#21](https://github.com/Octopus2sgarden/swe573project/issues/21) |
 | Create the entities and the Flyway migration | [#31](https://github.com/Octopus2sgarden/swe573project/issues/31) |
-| Seed the terms on this page (with verified Wikidata IDs), add the API endpoints and the pickers on the craft form | [#55](https://github.com/Octopus2sgarden/swe573project/issues/55) |
+| Seed the terms on this page (V4), add the read and create API endpoints (V5 adds `created_by`) | [#55](https://github.com/Octopus2sgarden/swe573project/issues/55) |
+| Term pickers on the craft form, with "+ add new term" | [#36](https://github.com/Octopus2sgarden/swe573project/issues/36) |
 | Use the hierarchy in search and filters | [#43](https://github.com/Octopus2sgarden/swe573project/issues/43) |
 
 ## Open Points
 
 - Confirm with the customer that a tree of categories plus material, technique and color lists matches their idea of an "ontology" (open question 4 in [[Requirements]]).
 - Confirm that a region list (where a craft is a tradition) is wanted in addition to map locations, and how detailed it should be.
-- Decide later whether users may *suggest* new terms through the interface (out of scope for now).
+- Fill in Wikidata IDs for the seeded terms (needs a new migration; V4 is applied and cannot be changed).
+- Add an administrator view to remove or merge wrong user-added terms.

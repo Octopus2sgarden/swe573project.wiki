@@ -90,13 +90,13 @@ flowchart TB
 
 ### Example: adding a craft
 
-1. The *Add a craft* page sends `POST /api/crafts` with the form data as JSON and the JWT in the `Authorization` header.
+1. The *Add a craft* page sends `POST /api/crafts` with the form data as JSON. The browser sends the JWT automatically in the HttpOnly `access_token` cookie (an `Authorization: Bearer` header also works, e.g. for curl).
 2. Nginx forwards the request to the backend.
 3. The **security filter** checks the token and finds the logged-in user.
 4. The **controller** validates the request (a name is present, at least one category is chosen) and calls the service.
-5. The **service** checks that the chosen terms exist in the ontology, creates the craft with status `DRAFT` or `PUBLISHED`, and links its terms, dimensions and steps in one transaction.
+5. The **service** checks that each chosen term exists and belongs to the right vocabulary (a color cannot be sent as a category), creates the craft with status `PUBLISHED` (no approval, FR-3.2; drafts are not used for now), and links its terms, tags, dimensions and steps in one transaction. If a rule fails, nothing is saved and the API answers `400` with the field name.
 6. The **repositories** save the rows.
-7. The controller returns `201 Created` with the new craft as JSON, and the page shows it.
+7. The controller returns `201 Created` with the new craft's address in the `Location` header (`/api/crafts/{id}`) and its id in the body; the page then opens the craft's detail page.
 
 ## Package Structure
 
