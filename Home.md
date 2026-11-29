@@ -29,6 +29,7 @@ My name is Seda Güneş. I have a BSc degree in Mathematics from Boğaziçi Univ
 | [[Craft Research Ebru]] | Ebru researched and described with our model; attributes to add |
 | [[Project Management]] | Issues, milestones, labels and workflow |
 | [[Roadmap]] | Project phases and milestone dates |
+| [[Traceability Matrix]] |Each requirement linked to its implementation, issue and tests, with status |
 
 ## Links
 
