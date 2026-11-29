@@ -37,8 +37,7 @@ The platform is informative only: it is **not** a marketplace and no crafts are 
 | FR-1.3 | The system shall allow a user to log in with email and password. |
 | FR-1.4 | The system shall allow a user to register and log in with a third-party provider (e.g. Google). |
 | FR-1.5 | The system shall allow a logged-in user to log out. |
-| FR-1.6 | The system shall require users to be logged in to view crafts and to contribute content. |
-| FR-1.7 | The system shall assign each user one role: Registered User or Administrator, and restrict actions according to the role. |
+| FR-1.6 | The system shall allow guests to view crafts, but require users to be logged in to contribute content (add crafts, terms, comments, likes). *(Changed 28 Nov 2026: viewing was opened to guests.)* || FR-1.7 | The system shall assign each user one role: Registered User or Administrator, and restrict actions according to the role. |
 
 ### 4.2 User Profile
 
