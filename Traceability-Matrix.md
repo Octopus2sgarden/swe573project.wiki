@@ -3,7 +3,7 @@
 Links each requirement in [[Requirements]] to its implementation and automated tests.
 Status: ✅ done · 🟡 partial · ⬜ planned (before 8 Dec) · ➖ out of scope (Future work) · ❓ to check
 
-Last updated: 29 Nov 2026 (main `2bb1515`, deployed). Tests: 63 JUnit tests run by GitHub Actions on every push/PR.
+Last updated: 30 Nov 2026 (release `0.2.0-beta`, tag `milestone-2`, deployed). Requirement status for the MVP milestone with code/test/deploy links: [m2 report](https://github.com/Octopus2sgarden/swe573project/blob/milestone-2/reports/m2_gunes.md#3-requirement-status). Tests: 63 JUnit tests run by GitHub Actions on every push/PR.
 
 ## Functional requirements
 
@@ -64,7 +64,7 @@ Last updated: 29 Nov 2026 (main `2bb1515`, deployed). Tests: 63 JUnit tests run 
 | NFR-2.7 | Emails hidden | ✅ | ProfileServiceTest (public fields only) |
 | NFR-3.x | Simple, responsive UI | ✅ | Pico CSS, follows mockups |
 | NFR-4.1–4.2 | Own REST API | ✅ | /api/* |
-| NFR-4.3 | OpenAPI/Swagger | ⬜ | springdoc not added yet |
+| NFR-4.3 | OpenAPI/Swagger | ✅ | springdoc, /api/swagger-ui.html (PR #93) |
 | NFR-5.1–5.2 | Activity/error logging | ⬜ | #64 |
 | NFR-5.3 | DB backups | ⬜ | – |
 | NFR-6.1–6.2 | Java backend, no Node/C# | ✅ | Spring Boot (Java 25); frontend plain JS |
@@ -72,6 +72,6 @@ Last updated: 29 Nov 2026 (main `2bb1515`, deployed). Tests: 63 JUnit tests run 
 | NFR-6.4 | Cloud deploy, shut down after | ✅ | AWS EC2 eu-north-1; #66 shut down after 8 Dec |
 | NFR-6.5 | GitHub + issues | ✅ | this repo |
 | NFR-6.6 | Automated tests | ✅ | 63 JUnit tests, `.github/workflows/ci.yml` |
-| NFR-6.7 | AI use documented | ❓ | add a section to the report |
+| NFR-6.7 | AI use documented | ✅ | AI_USAGE.md + report |
 | NFR-7.1 | Report/remove inaccurate content | 🟡 | admin removal ✅, user reports ⬜ |
 | NFR-7.2 | Attribution | ✅ | creator on craft, comments, terms |

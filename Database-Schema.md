@@ -295,19 +295,23 @@ erDiagram
 
 ## Implementation
 
-Each part is created by its own Flyway migration in the issue that first needs it, so the database grows together with the code (V2–V5 exist; the numbers from V6 on are planned, each migration takes the next free number when it is written):
+Each part is created by its own Flyway migration in the issue that first needs it, so the database grows together with the code. Status on 30 Nov 2026 (release `0.2.0-beta`): V1–V9 are implemented and deployed; V10 and V11 are planned.
 
 | Migration | Tables | Issue |
 |---|---|---|
+| `V1__enable_postgis` | PostGIS extension | [#21](https://github.com/Octopus2sgarden/swe573project/issues/21) |
 | `V2__users` | `app_user`, `email_verification_token` | [#26](https://github.com/Octopus2sgarden/swe573project/issues/26), [#54](https://github.com/Octopus2sgarden/swe573project/issues/54) |
 | `V3__crafts_and_ontology` | `craft`, `craft_dimension`, `production_step`, `ontology_term`, `craft_term`, `tag`, `craft_tag` | [#31](https://github.com/Octopus2sgarden/swe573project/issues/31) |
 | `V4__seed_ontology_terms` | data: 268 terms in `ontology_term` | [#55](https://github.com/Octopus2sgarden/swe573project/issues/55) |
 | `V5__ontology_term_created_by` | `ontology_term.created_by` (who added a term) | [#55](https://github.com/Octopus2sgarden/swe573project/issues/55) |
 | `V6__media` | `craft_image`, `craft_video`, `craft_source` | [#35](https://github.com/Octopus2sgarden/swe573project/issues/35), [#56](https://github.com/Octopus2sgarden/swe573project/issues/56) |
-| `V7__audit` | Envers tables | [#57](https://github.com/Octopus2sgarden/swe573project/issues/57) |
-| `V8__locations` | `location`, `craft_location` | [#39](https://github.com/Octopus2sgarden/swe573project/issues/39) |
-| `V9__community` | `comment`, `craft_like`, `bookmark`, `craft_follow`, `user_follow`, `notification`, `report` | [#45](https://github.com/Octopus2sgarden/swe573project/issues/45) – [#48](https://github.com/Octopus2sgarden/swe573project/issues/48), [#59](https://github.com/Octopus2sgarden/swe573project/issues/59) – [#61](https://github.com/Octopus2sgarden/swe573project/issues/61) |
-| `V10__logging` | `activity_log`, `search_log` | [#64](https://github.com/Octopus2sgarden/swe573project/issues/64) |
+| `V7__locations` | `location` (PostGIS geography point, GiST index), `craft_location` (role) | [#39](https://github.com/Octopus2sgarden/swe573project/issues/39) |
+| `V8__search` | `unaccent` extension for accent-insensitive search | [#43](https://github.com/Octopus2sgarden/swe573project/issues/43) |
+| `V9__community` | `comment`, `bookmark` (favorites) | [#45](https://github.com/Octopus2sgarden/swe573project/issues/45), [#46](https://github.com/Octopus2sgarden/swe573project/issues/46) |
+| `V10__audit` *(planned)* | Envers tables (change history) | [#57](https://github.com/Octopus2sgarden/swe573project/issues/57) |
+| `V11__logging` *(planned)* | `activity_log`, `search_log` | [#64](https://github.com/Octopus2sgarden/swe573project/issues/64) |
+
+Not implemented (future work): `craft_follow`, `user_follow`, `notification`, `report`.
 
 ## Open Points
 

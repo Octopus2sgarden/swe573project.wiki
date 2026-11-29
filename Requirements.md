@@ -37,7 +37,8 @@ The platform is informative only: it is **not** a marketplace and no crafts are 
 | FR-1.3 | The system shall allow a user to log in with email and password. |
 | FR-1.4 | The system shall allow a user to register and log in with a third-party provider (e.g. Google). |
 | FR-1.5 | The system shall allow a logged-in user to log out. |
-| FR-1.6 | The system shall allow guests to view crafts, but require users to be logged in to contribute content (add crafts, terms, comments, likes). *(Changed 28 Nov 2026: viewing was opened to guests.)* || FR-1.7 | The system shall assign each user one role: Registered User or Administrator, and restrict actions according to the role. |
+| FR-1.6 | The system shall allow guests to view crafts, but require users to be logged in to contribute content (add crafts, terms, comments, likes). *(Changed 28 Nov 2026: viewing was opened to guests.)* |
+| FR-1.7 | The system shall assign each user one role: Registered User or Administrator, and restrict actions according to the role. |
 
 ### 4.2 User Profile
 
@@ -76,7 +77,7 @@ The platform is informative only: it is **not** a marketplace and no crafts are 
 |---|---|
 | FR-4.1 | The system shall organize crafts into a hierarchy of categories (e.g. Ceramics → Çini → Kütahya çinisi). |
 | FR-4.2 | The system shall provide controlled vocabularies (ontology) for categories, materials and production techniques. |
-| FR-4.3 | The system shall let users select categories, materials and techniques from the ontology when adding a craft. |
+| FR-4.3 | The system shall let users select categories, materials and techniques from the ontology when adding a craft, and let logged-in users add new terms without admin approval. *(Changed 28 Nov 2026.)* |
 | FR-4.4 | The system shall optionally link ontology terms to an external knowledge base (e.g. Wikidata). |
 
 ### 4.5 Locations and Map
@@ -106,7 +107,7 @@ The platform is informative only: it is **not** a marketplace and no crafts are 
 
 | ID | Requirement |
 |---|---|
-| FR-7.1 | The system shall allow a registered user to like a craft. |
+| FR-7.1 | The system shall allow a registered user to like a craft. *(29 Nov 2026: like and save are one "favorite" action; the count is shown as likes.)* |
 | FR-7.2 | The system shall allow a registered user to save (bookmark) a craft and view saved crafts. |
 | FR-7.3 | The system shall allow a registered user to comment on a craft. |
 | FR-7.4 | The system shall allow the author of a comment or an administrator to delete it. |
@@ -232,6 +233,16 @@ Each user story is traced to its functional requirements, use cases and the GitH
 | US-29 See platform statistics | FR-6.6, FR-8.1 – FR-8.4 | UC-20 | #64, #65 |
 
 Cross-cutting requirements: FR-1.6 and FR-1.7 (access control) are implemented in #29; non-functional requirements are covered by the epics #15 (API), #16 (Testing) and #17 (Deployment).
+
+## Changelog
+
+| Date | Requirement | Change | Reason |
+|---|---|---|---|
+| 28 Nov 2026 | FR-1.6 | Guests can view crafts; login is required only to contribute | A documentation platform is more useful when anyone can read it (answers open question 1) |
+| 28 Nov 2026 | FR-4.3 | Logged-in users add ontology terms without approval | Simpler for the MVP; each term stores who added it, admins can remove content |
+| 29 Nov 2026 | FR-7.1, FR-7.2 | Like and save merged into one "favorite" action | One action is simpler; the count is shown as likes |
+| 29 Nov 2026 | FR-7.5–FR-7.7 | Following and notifications moved to future work | Not needed for the core workflow |
+| 29 Nov 2026 | NFR-6.4 | Demo deployment on AWS EC2 (instead of Azure), HTTPS with Caddy | See [[System Architecture]] |
 
 ## 7. Open Questions
 

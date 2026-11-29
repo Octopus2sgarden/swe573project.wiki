@@ -2,7 +2,7 @@
 
 This page describes the architecture of the Indigenous Crafts Platform ([#20](https://github.com/Octopus2sgarden/swe573project/issues/20)): the parts of the system, how they talk to each other, and how the backend is organised inside. It follows the decisions in [[Technology Stack]] and the tables in [[Database Schema]].
 
-**Status:** Draft — 22 October 2026
+**Status:** Updated 30 November 2026 (release `0.2.0-beta`) — matches the implemented system
 
 ## High-Level Architecture
 
@@ -38,7 +38,7 @@ flowchart LR
 | **frontend** | Nginx serving static HTML, CSS and JavaScript | Delivers the pages; forwards every `/api/...` request to the backend | 8000 |
 | **backend** | Spring Boot | The REST API: business rules, validation, authentication, authorization | 8080 |
 | **db** | PostgreSQL 17 with PostGIS | All data; spatial queries for the map | 5432 |
-| **file storage** | A Docker volume locally, cloud storage in M6 | Craft photos and production step photos. The database stores only the file key | — |
+| **file storage** | A Docker volume (locally and on the server) | Craft photos and production step photos. The database stores only the file key | — |
 | Google | External | "Sign in with Google" (#53) | — |
 | Email service | External SMTP server | Verification emails (#54) and notifications (#61) | — |
 | OpenStreetMap | External | Map tiles, loaded by Leaflet directly in the browser | — |
@@ -130,7 +130,20 @@ NFR-1.1 asks for a design that could serve one million logged-in users. The prot
 | Environment | How it runs |
 |---|---|
 | Local development | `docker compose up` on the developer's computer (see the README) |
-| Demo (M6) | The same three containers on Microsoft Azure, with cloud storage for photos and HTTPS in front of Nginx; shut down after the demo (#66) |
+| Demo (MVP, final) | AWS EC2 t3.small (eu-north-1, Ubuntu 24.04), `docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build`. A fourth container, **Caddy**, terminates HTTPS (automatic Let's Encrypt certificate for `13-63-28-61.sslip.io`) and forwards to Nginx. Only ports 80/443 are public; photos stay in a Docker volume on the server. The server is stopped when not in use and shut down after the final demo (#66) |
+
+```mermaid
+flowchart LR
+    user(["Browser"]) -- "HTTPS :443" --> caddy["<b>caddy</b><br/>TLS (Let's Encrypt)"]
+    subgraph ec2 ["AWS EC2 · Docker Compose"]
+        caddy --> nginx["<b>frontend</b><br/>Nginx"]
+        nginx -- "/api/*" --> api["<b>backend</b><br/>Spring Boot"]
+        api --> db[("<b>db</b><br/>PostGIS")]
+        api --> up[("uploads volume")]
+    end
+```
+
+Changed from the October draft: AWS instead of Azure (the cloud provider changed during implementation), photos in a Docker volume instead of cloud storage (enough for the demo), Caddy added for HTTPS. Google sign-in and the email service are not implemented yet (#53, #54).
 
 ## Related
 
